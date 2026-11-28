@@ -17,7 +17,7 @@ import {
 import { setProjectCatalogTierThunk } from '@/store/thunks/projects/set-project-catalog-tier-thunk';
 import { listFilterBarStyles } from '@/components/list-filter-bar-styles';
 import { listTableStyles } from '@/components/list-table-styles';
-import { ProjectsRefreshButton } from '../../header/buttons';
+import { AddFromCodeControlButton, ProjectsRefreshButton } from '../../header/buttons';
 import {
   ProjectsTableSectionHeaderRow,
   type ProjectsTableSectionVariant,
@@ -217,7 +217,8 @@ export const ProjectsTableView = ({ projects }: ProjectsTableViewProps) => {
             </button>
           ) : null}
         </div>
-        <div className={listFilterBarStyles.end}>
+        <div className={`${listFilterBarStyles.end} ${styles.headerButtons}`}>
+          <AddFromCodeControlButton />
           <ProjectsRefreshButton />
         </div>
       </div>
@@ -322,6 +323,7 @@ export const ProjectsTableView = ({ projects }: ProjectsTableViewProps) => {
 
 const styles = {
   wrapper: `space-y-3`,
+  headerButtons: `flex items-center gap-2`,
   sortableHeader: listTableStyles.thSortable,
   sortableHeaderPorts: `${listTableStyles.thSortable} w-32`,
   tableHeaderWide: `${listTableStyles.th} min-w-[12rem]`,

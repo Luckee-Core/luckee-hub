@@ -47,6 +47,10 @@ Detail packages read **`currentProject`** (whole slice per ADR 001). Lead Studio
 - Thunks: `src/store/thunks/projects/` — `setCurrentProjectThunk` hydrates `currentProject` from dump before navigation
 - API: `src/api/projects/`
 
+### Add from Code Control
+
+Header button **Add from Code Control** → `openCodeControlImportModalThunk` → `CodeControlImportModal` (`src/packages/projects/code-control-import-modal/`). Dump `codeControlSystems` (`Record<softwareSystemId, CodeControlCatalogItem>`), builder `codeControlImportBuilder` (modal, load status, importing id, message). `importCodeControlSystemThunk(id, { setupAfter })` imports, reloads projects and the list, and with `setupAfter` closes the modal and runs `setupProjectThunk`. API: `src/api/code-control/`. Server side: hub Express ADR 036.
+
 ### Navigation
 
 - Row click → `setCurrentProjectThunk` → await `200` → `/project-detail-page` (ADR 008)
