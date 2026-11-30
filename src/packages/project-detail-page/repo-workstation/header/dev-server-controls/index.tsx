@@ -11,6 +11,7 @@ type DevServerControlsProps = {
 };
 
 const TARGET_LABEL: Record<ProjectRunTarget, string> = {
+  storage: 'Storage',
   express: 'API',
   web: 'Web',
 };

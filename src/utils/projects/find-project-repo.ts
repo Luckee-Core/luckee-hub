@@ -25,3 +25,11 @@ export const projectHasExpressRepo = (
   repos: HubProjectRepo[],
   projectId: string,
 ): boolean => !!findProjectRepo(repos, projectId, 'express');
+
+/**
+ * Whether the project catalog includes a Storage Express repo.
+ */
+export const projectHasStorageRepo = (
+  repos: HubProjectRepo[],
+  projectId: string,
+): boolean => !!findProjectRepo(repos, projectId, 'storage-express');

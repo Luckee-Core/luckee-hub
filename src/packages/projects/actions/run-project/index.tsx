@@ -9,6 +9,7 @@ import {
   hasActiveRunOperation,
   isProjectRunActive,
   projectHasExpressRepo,
+  projectHasStorageRepo,
   projectHasWebRepo,
 } from '@/utils/projects';
 
@@ -49,9 +50,13 @@ export const ProjectsRunAction = ({
   const menuOptions = useMemo((): RunMenuOption[] => {
     const hasExpress = projectHasExpressRepo(projectRepos, projectId);
     const hasWeb = projectHasWebRepo(projectRepos, projectId);
+    const hasStorage = projectHasStorageRepo(projectRepos, projectId);
     const options: RunMenuOption[] = [];
-    if (hasExpress && hasWeb) {
+    if ([hasStorage, hasExpress, hasWeb].filter(Boolean).length > 1) {
       options.push({ key: 'all', label: 'All servers' });
+    }
+    if (hasStorage) {
+      options.push({ key: 'storage', label: 'Storage only' });
     }
     if (hasExpress) {
       options.push({ key: 'express', label: 'Express API only' });

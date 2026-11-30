@@ -43,7 +43,7 @@ export type TerminalSession = {
   label: string;
 };
 
-export type ProjectRunTarget = 'express' | 'web';
+export type ProjectRunTarget = 'storage' | 'express' | 'web';
 
 export type RunProjectResponse = {
   jobId: string;
