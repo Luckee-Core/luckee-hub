@@ -1,8 +1,12 @@
+import { Loader2 } from 'lucide-react';
+
 import type { HookStatus } from '@/model';
 
 type ProjectsHookStatusBadgeProps = {
   hookStatus: HookStatus;
   compact?: boolean;
+  /** Live running-status probe in flight: show "Checking…" instead of a stale status. */
+  checking?: boolean;
 };
 
 const LABELS: Record<HookStatus, string> = {
@@ -27,7 +31,23 @@ const COLORS: Record<HookStatus, string> = {
   ready: 'bg-green-100 text-green-800',
 };
 
-export const ProjectsHookStatusBadge = ({ hookStatus, compact }: ProjectsHookStatusBadgeProps) => {
+export const ProjectsHookStatusBadge = ({
+  hookStatus,
+  compact,
+  checking,
+}: ProjectsHookStatusBadgeProps) => {
+  if (checking) {
+    return (
+      <span
+        className={`${compact ? styles.badgeCompact : styles.badge} ${styles.checking}`}
+        title="Checking whether this project's servers are running"
+        aria-busy
+      >
+        <Loader2 className={styles.spinner} aria-hidden />
+        Checking…
+      </span>
+    );
+  }
   return (
     <span className={`${compact ? styles.badgeCompact : styles.badge} ${COLORS[hookStatus]}`}>
       {LABELS[hookStatus]}
@@ -41,5 +61,11 @@ const styles = {
   `,
   badgeCompact: `
     shrink-0 rounded-full px-2 py-0 text-[10px] font-medium leading-5
+  `,
+  checking: `
+    inline-flex items-center gap-1 bg-gray-100 text-gray-500 animate-pulse
+  `,
+  spinner: `
+    h-3 w-3 animate-spin
   `,
 };

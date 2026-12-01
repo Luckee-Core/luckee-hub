@@ -1,4 +1,5 @@
 import { listTerminalSessionsApi, syncTerminalSessionsApi } from '@/api/projects';
+import type { ActivityTrigger } from '@/model';
 import type { AppThunk } from '@/store/store';
 import { TerminalSidebarBuilderActions } from '@/store/builders/terminalSidebarBuilder';
 import { TerminalSessionsActions } from '@/store/dumps/terminalSessions';
@@ -11,6 +12,8 @@ type SyncTerminalSessionsOptions = {
    * `sync` also restores PTYs and attaches status tabs for projects already on their ports.
    */
   mode?: 'list' | 'sync';
+  /** Activity page label for the request (default `user`). */
+  trigger?: ActivityTrigger;
 };
 
 /**
@@ -22,7 +25,9 @@ export const syncTerminalSessionsThunk =
   (dispatch, getState) => {
     const mode = options.mode ?? 'list';
     return runExclusive(`terminal-sessions:${mode}`, async () => {
-      const result = mode === 'sync' ? await syncTerminalSessionsApi() : await listTerminalSessionsApi();
+      const meta = { trigger: options.trigger };
+      const result =
+        mode === 'sync' ? await syncTerminalSessionsApi(meta) : await listTerminalSessionsApi(meta);
       if (!result.success || !result.data) {
         const failures = getState().terminalSidebarBuilder.terminalConsecutiveFailures;
         dispatch(TerminalSidebarBuilderActions.setTerminalConsecutiveFailures(failures + 1));

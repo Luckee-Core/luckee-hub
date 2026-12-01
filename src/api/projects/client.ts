@@ -16,6 +16,7 @@ import type {
   ProjectOverview,
 } from '@/model';
 import { requestApi } from '@/api/_shared';
+import type { RequestMeta } from '@/api/_shared';
 import type {
   GetHubUiPreferencesResponse,
   HubConfigData,
@@ -28,15 +29,23 @@ import { projectsApiBase } from './config';
 type ListProjectsOptions = {
   /** When true, hub-express curls/lsof ports for running status (slower). */
   live?: boolean;
-};
+} & RequestMeta;
 
 /**
  * Probe hub.local.json setup status for catalog projects from hub Express API.
  */
 export const listProjectsApi = (options: ListProjectsOptions = {}) => {
   const query = options.live ? '?live=1' : '';
-  return requestApi<ListProjectsResponse>(`${projectsApiBase}/api/projects${query}`);
+  return requestApi<ListProjectsResponse>(`${projectsApiBase}/api/projects${query}`, undefined, {
+    trigger: options.trigger,
+  });
 };
+
+/**
+ * Live running status (API / web / storage) for one project.
+ */
+export const getProjectRuntimeApi = (projectId: string, meta?: RequestMeta) =>
+  requestApi<{ project: HubProject }>(`${projectsApiBase}/api/projects/${projectId}/runtime`, undefined, meta);
 
 /**
  * Start project dev servers (async job).
@@ -96,16 +105,20 @@ export const closeStorageExpressApi = (projectId: string) =>
 /**
  * Open Cursor workspace for a project.
  */
+export type OpenCursorResponse = { workspaceFile: string; createdWorkspace: boolean };
+
 export const openCursorApi = (projectId: string) =>
-  requestApi<void>(`${projectsApiBase}/api/launcher/projects/${projectId}/open-cursor`, {
+  requestApi<OpenCursorResponse>(`${projectsApiBase}/api/launcher/projects/${projectId}/open-cursor`, {
     method: 'POST',
   });
 
 /**
  * Open Chrome for a project web URL.
  */
+export type OpenChromeResponse = { webUrl: string };
+
 export const openChromeApi = (projectId: string) =>
-  requestApi<void>(`${projectsApiBase}/api/launcher/projects/${projectId}/open-chrome`, {
+  requestApi<OpenChromeResponse>(`${projectsApiBase}/api/launcher/projects/${projectId}/open-chrome`, {
     method: 'POST',
   });
 
@@ -122,8 +135,8 @@ export const openRepoFolderApi = (projectId: string, role: HubProjectRepoRole, r
 /**
  * Poll async launcher job status.
  */
-export const getJobApi = (jobId: string) =>
-  requestApi<LauncherJob>(`${projectsApiBase}/api/launcher/jobs/${jobId}`);
+export const getJobApi = (jobId: string, meta?: RequestMeta) =>
+  requestApi<LauncherJob>(`${projectsApiBase}/api/launcher/jobs/${jobId}`, undefined, meta);
 
 /**
  * Read hub machine config (luckeeParent, githubOrg).

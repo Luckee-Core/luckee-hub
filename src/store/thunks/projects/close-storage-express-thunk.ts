@@ -1,3 +1,4 @@
+import { trackUserAction } from '@/utils/activity';
 import { closeStorageExpressApi } from '@/api/projects';
 import type { AppThunk } from '@/store/store';
 import { ProjectsBuilderActions } from '@/store/builders/projectsBuilder';
@@ -9,35 +10,36 @@ import { syncTerminalSessionsThunk } from '@/store/thunks/terminal-sidebar/sync-
  */
 export const closeStorageExpressThunk =
   (projectId: string): AppThunk<Promise<200 | 400 | 500>> =>
-  async (dispatch) => {
-    dispatch(
-      ProjectsBuilderActions.setStorageExpressInFlight({ projectId, action: 'close' }),
-    );
-    dispatch(
-      ProjectsBuilderActions.setStorageExpressError({ projectId, error: null }),
-    );
-    dispatch(
-      ProjectsBuilderActions.setStorageExpressMessage({ projectId, message: null }),
-    );
-
-    try {
-      const result = await closeStorageExpressApi(projectId);
-      if (!result.success) {
-        const error = result.error ?? 'Failed to close storage';
-        dispatch(ProjectsBuilderActions.setStorageExpressError({ projectId, error }));
-        return result.httpStatus === 400 ? 400 : 500;
-      }
-
-      await dispatch(syncTerminalSessionsThunk());
-      await dispatch(loadProjectsThunk({ live: true, syncTerminals: false }));
+  async (dispatch) =>
+    trackUserAction('stop-storage', `Stop storage ${projectId}`, projectId, async () => {
       dispatch(
-        ProjectsBuilderActions.setStorageExpressMessage({
-          projectId,
-          message: 'Storage terminal closed.',
-        }),
+        ProjectsBuilderActions.setStorageExpressInFlight({ projectId, action: 'close' }),
       );
-      return 200;
-    } finally {
-      dispatch(ProjectsBuilderActions.setStorageExpressInFlight(null));
-    }
-  };
+      dispatch(
+        ProjectsBuilderActions.setStorageExpressError({ projectId, error: null }),
+      );
+      dispatch(
+        ProjectsBuilderActions.setStorageExpressMessage({ projectId, message: null }),
+      );
+
+      try {
+        const result = await closeStorageExpressApi(projectId);
+        if (!result.success) {
+          const error = result.error ?? 'Failed to close storage';
+          dispatch(ProjectsBuilderActions.setStorageExpressError({ projectId, error }));
+          return result.httpStatus === 400 ? 400 : 500;
+        }
+
+        await dispatch(syncTerminalSessionsThunk());
+        await dispatch(loadProjectsThunk({ live: true, syncTerminals: false }));
+        dispatch(
+          ProjectsBuilderActions.setStorageExpressMessage({
+            projectId,
+            message: 'Storage terminal closed.',
+          }),
+        );
+        return 200;
+      } finally {
+        dispatch(ProjectsBuilderActions.setStorageExpressInFlight(null));
+      }
+    });

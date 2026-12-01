@@ -1,3 +1,4 @@
+import { beginUserAction, endUserAction } from '@/utils/activity';
 import { runProjectApi } from '@/api/projects';
 import type { ProjectRunTarget } from '@/model';
 import type { AppThunk } from '@/store/store';
@@ -25,9 +26,12 @@ export const runProjectThunk =
 
     dispatch(ProjectsBuilderActions.setListError(null));
     dispatch(ProjectsBuilderActions.setRunInFlightProjectId(projectId));
+    // Ends in pollProjectJobThunk once the job finished and the table shows the result.
+    beginUserAction('start', `Start ${projectId}`, projectId);
 
     const result = await runProjectApi(projectId, targets, options);
     if (!result.success || !result.data?.jobId) {
+      endUserAction('start', projectId, false);
       dispatch(ProjectsBuilderActions.setRunInFlightProjectId(null));
       dispatch(ProjectsBuilderActions.setListError(result.error ?? 'Run failed'));
       return result.httpStatus === 400 ? 400 : 500;

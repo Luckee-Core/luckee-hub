@@ -18,6 +18,9 @@ export const ProjectDetailSummary = () => {
   const currentProject = useAppSelector((s) => s.currentProject);
   const supabaseProbes = useAppSelector((s) => s.supabaseProbes);
   const projectRepos = useAppSelector((s) => s.projectRepos);
+  const isCheckingRuntime = useAppSelector((s) =>
+    s.projectsBuilder.runtimeProbePendingIds.includes(currentProject.id),
+  );
 
   const supabaseBlocking = useMemo(() => {
     if (!currentProject.supabaseSupported) {
@@ -47,7 +50,10 @@ export const ProjectDetailSummary = () => {
         <div className={styles.titleBlock}>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{currentProject.name}</h1>
-            <ProjectsHookStatusBadge hookStatus={currentProject.hookStatus} />
+            <ProjectsHookStatusBadge
+              hookStatus={currentProject.hookStatus}
+              checking={isCheckingRuntime}
+            />
           </div>
           {currentProject.description ? (
             <p className={styles.description}>{currentProject.description}</p>

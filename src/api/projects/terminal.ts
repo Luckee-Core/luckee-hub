@@ -1,20 +1,25 @@
 import { requestApi } from '@/api/_shared';
+import type { RequestMeta } from '@/api/_shared';
 import type { TerminalSession } from '@/model';
 import { projectsApiBase } from './config';
 
 /**
  * List active terminal sessions from hub Express.
  */
-export const listTerminalSessionsApi = () =>
-  requestApi<TerminalSession[]>(`${projectsApiBase}/api/terminals`);
+export const listTerminalSessionsApi = (meta?: RequestMeta) =>
+  requestApi<TerminalSession[]>(`${projectsApiBase}/api/terminals`, undefined, meta);
 
 /**
  * Sync terminal sessions — restore PTYs and detect running project ports.
  */
-export const syncTerminalSessionsApi = () =>
-  requestApi<TerminalSession[]>(`${projectsApiBase}/api/terminals/sync`, {
-    method: 'POST',
-  });
+export const syncTerminalSessionsApi = (meta?: RequestMeta) =>
+  requestApi<TerminalSession[]>(
+    `${projectsApiBase}/api/terminals/sync`,
+    {
+      method: 'POST',
+    },
+    meta,
+  );
 
 /**
  * Kill a terminal session.

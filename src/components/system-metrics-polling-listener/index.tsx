@@ -9,7 +9,7 @@ import {
   stopSystemMetricsPollingThunk,
 } from '@/store/thunks/system-metrics';
 
-const SYSTEM_METRICS_POLL_MS = 5000;
+const SYSTEM_METRICS_POLL_MS = 15_000;
 
 /**
  * Poll system metrics only on the projects list route; stop on project detail and all other pages.

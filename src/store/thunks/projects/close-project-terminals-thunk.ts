@@ -1,3 +1,4 @@
+import { trackUserAction } from '@/utils/activity';
 import { closeProjectApi } from '@/api/projects';
 import type { AppThunk } from '@/store/store';
 import { ProjectsActions } from '@/store/dumps/projects';
@@ -11,29 +12,30 @@ import { syncTerminalSessionsThunk } from '@/store/thunks/terminal-sidebar/sync-
  */
 export const closeProjectTerminalsThunk =
   (projectId: string): AppThunk<Promise<200 | 400 | 500>> =>
-  async (dispatch, getState) => {
-    const result = await closeProjectApi(projectId);
-    if (!result.success || !result.data) {
-      return result.httpStatus === 400 ? 400 : 500;
-    }
+  async (dispatch, getState) =>
+    trackUserAction('stop', `Stop ${projectId}`, projectId, async () => {
+      const result = await closeProjectApi(projectId);
+      if (!result.success || !result.data) {
+        return result.httpStatus === 400 ? 400 : 500;
+      }
 
-    await dispatch(syncTerminalSessionsThunk());
+      await dispatch(syncTerminalSessionsThunk());
 
-    dispatch(RunningJobsActions.setRunningJob({ projectId, jobId: null }));
+      dispatch(RunningJobsActions.setRunningJob({ projectId, jobId: null }));
 
-    if (getState().projectsBuilder.runInFlightProjectId === projectId) {
-      dispatch(ProjectsBuilderActions.setRunInFlightProjectId(null));
-    }
+      if (getState().projectsBuilder.runInFlightProjectId === projectId) {
+        dispatch(ProjectsBuilderActions.setRunInFlightProjectId(null));
+      }
 
-    const project = getState().projects[projectId];
-    if (project) {
-      dispatch(
-        ProjectsActions.upsertProject({
-          ...project,
-          postgresActiveConsumer: false,
-        }),
-      );
-    }
+      const project = getState().projects[projectId];
+      if (project) {
+        dispatch(
+          ProjectsActions.upsertProject({
+            ...project,
+            postgresActiveConsumer: false,
+          }),
+        );
+      }
 
-    return 200;
-  };
+      return 200;
+    });

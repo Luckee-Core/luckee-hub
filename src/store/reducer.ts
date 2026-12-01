@@ -19,6 +19,8 @@ import { currentProjectReducer } from './current/currentProject';
 import { systemMetricsBuilderReducer } from './builders/systemMetricsBuilder';
 import { projectFavoritesReducer } from './config/projectFavorites';
 import { projectSectionOverridesReducer } from './config/projectSectionOverrides';
+import { serverActivityReducer } from './dumps/serverActivity';
+import { activityBuilderReducer } from './builders/activityBuilder';
 
 export const rootReducer = combineReducers({
   app: appReducer,
@@ -41,4 +43,6 @@ export const rootReducer = combineReducers({
   systemMetricsBuilder: systemMetricsBuilderReducer,
   projectFavorites: projectFavoritesReducer,
   projectSectionOverrides: projectSectionOverridesReducer,
+  serverActivity: serverActivityReducer,
+  activityBuilder: activityBuilderReducer,
 });

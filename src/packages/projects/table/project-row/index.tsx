@@ -54,6 +54,9 @@ export const ProjectsTableProjectRow = ({
 }: ProjectsTableProjectRowProps) => {
   const projectRepos = useAppSelector((s) => s.projectRepos);
   const projectSectionOverrides = useAppSelector((s) => s.projectSectionOverrides);
+  const isCheckingRuntime = useAppSelector((s) =>
+    s.projectsBuilder.runtimeProbePendingIds.includes(project.id),
+  );
   const catalogTier = useMemo(
     () => getProjectCatalogTier(project.id, projectSectionOverrides.byProjectId),
     [project.id, projectSectionOverrides.byProjectId],
@@ -94,7 +97,11 @@ export const ProjectsTableProjectRow = ({
         <span className={styles.projectDescription}>{project.description}</span>
       </td>
       <td className={styles.tableCell}>
-        <ProjectsHookStatusBadge hookStatus={project.hookStatus} compact />
+        <ProjectsHookStatusBadge
+          hookStatus={project.hookStatus}
+          checking={isCheckingRuntime}
+          compact
+        />
       </td>
       <td className={styles.tableCellMono}>
         <span title="API port">:{project.apiPort}</span>

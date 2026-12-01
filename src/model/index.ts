@@ -33,3 +33,17 @@ export type {
 } from './system-metrics';
 export type { ProjectOverview } from './project-overview';
 export type { CodeControlCatalogItem, ImportCodeControlSystemResult } from './code-control-catalog-item';
+export type {
+  ActivityFreeze,
+  ActivityKind,
+  ActivityKindSummary,
+  ActivityOperation,
+  ActivityStatus,
+  ActivityStep,
+  ActivityStepSummary,
+  ActivitySummaryData,
+  ActivityTrigger,
+  ClientRequestRecord,
+  ListActivityData,
+  UserActionRecord,
+} from './activity';

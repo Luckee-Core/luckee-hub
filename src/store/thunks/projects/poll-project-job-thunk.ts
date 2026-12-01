@@ -1,3 +1,4 @@
+import { endUserAction } from '@/utils/activity';
 import { getJobApi } from '@/api/projects';
 import type { AppThunk } from '@/store/store';
 import { ProjectsBuilderActions } from '@/store/builders/projectsBuilder';
@@ -21,7 +22,7 @@ export const pollProjectJobThunk =
   async (dispatch, getState) => {
     for (let i = 0; i < MAX_POLLS; i += 1) {
       await new Promise((resolve) => setTimeout(resolve, POLL_MS));
-      const result = await getJobApi(jobId);
+      const result = await getJobApi(jobId, { trigger: 'poll' });
       if (!result.success || !result.data) {
         continue;
       }
@@ -38,16 +39,20 @@ export const pollProjectJobThunk =
       if (status === 'completed') {
         dispatch(ProjectsBuilderActions.setListError(null));
         await dispatch(refreshProjectsThunk());
+        endUserAction('start', projectId, true);
         return 200;
       }
       if (status === 'failed') {
         const message = result.data.message ?? 'Launcher failed';
         dispatch(ProjectsBuilderActions.setListError(message));
+        endUserAction('start', projectId, false);
         return 500;
       }
+      endUserAction('start', projectId, false);
       return 500;
     }
 
     dispatch(clearRunOperation(projectId));
+    endUserAction('start', projectId, false);
     return 500;
   };

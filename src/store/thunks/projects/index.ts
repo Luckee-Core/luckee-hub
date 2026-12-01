@@ -3,6 +3,8 @@ export { toggleProjectFavoriteThunk } from './toggle-project-favorite-thunk';
 export { setProjectCatalogTierThunk } from './set-project-catalog-tier-thunk';
 export { loadProjectsThunk, refreshProjectsThunk } from './load-projects-thunk';
 export { runProjectThunk } from './run-project-thunk';
+export { probeProjectsRuntimeThunk } from './probe-projects-runtime-thunk';
+export { syncCurrentProjectFromCatalogThunk } from './sync-current-project-from-catalog-thunk';
 export { runStorageExpressThunk } from './run-storage-express-thunk';
 export { closeStorageExpressThunk } from './close-storage-express-thunk';
 export { restartStorageExpressThunk } from './restart-storage-express-thunk';

@@ -44,6 +44,10 @@ type ProjectsBuilderState = {
   storageExpressFeedbackProjectId: string | null;
   storageExpressError: string | null;
   storageExpressMessage: string | null;
+  /** Projects whose live running-status probe is in flight (shown as "Checking…"). */
+  runtimeProbePendingIds: string[];
+  /** Size of the current probe batch, for "n of total" progress. */
+  runtimeProbeTotal: number;
 };
 
 const initialState: ProjectsBuilderState = {
@@ -79,6 +83,8 @@ const initialState: ProjectsBuilderState = {
   storageExpressFeedbackProjectId: null,
   storageExpressError: null,
   storageExpressMessage: null,
+  runtimeProbePendingIds: [],
+  runtimeProbeTotal: 0,
 };
 
 export const projectsBuilderSlice = createSlice({
@@ -90,6 +96,18 @@ export const projectsBuilderSlice = createSlice({
     },
     setListError: (state, action: PayloadAction<string | null>) => {
       state.listError = action.payload;
+    },
+    startRuntimeProbe: (state, action: PayloadAction<string[]>) => {
+      state.runtimeProbePendingIds = action.payload;
+      state.runtimeProbeTotal = action.payload.length;
+    },
+    finishRuntimeProbe: (state, action: PayloadAction<string>) => {
+      state.runtimeProbePendingIds = state.runtimeProbePendingIds.filter(
+        (id) => id !== action.payload,
+      );
+      if (state.runtimeProbePendingIds.length === 0) {
+        state.runtimeProbeTotal = 0;
+      }
     },
     setStorageExpressInFlight: (
       state,

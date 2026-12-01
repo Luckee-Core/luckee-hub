@@ -37,6 +37,7 @@ ADRs keep implementation consistent by documenting:
 23. [023 – App chrome matches my-ops-tracker-web](./023-app-chrome-matches-ops-tracker.md) — white sidebar, header, list table and filter bar styles, blue primary actions.
 24. [024 – Project detail layout](./024-project-detail-layout.md) — summary panel, Overview / Environment / Local database tabs, generic env groups.
 25. [025 – Terminal sidebar and app init](./025-terminal-sidebar.md) — right sidebar, Running list with Start / Stop all, app-wide sync scheduler.
+26. [026 – Activity page](./026-activity-page.md) — Sidebar Activity monitor (browser + hub layers) and slower background polling with no focus-triggered sync.
 
 
 ## How to use

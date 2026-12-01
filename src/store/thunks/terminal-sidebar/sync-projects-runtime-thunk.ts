@@ -11,7 +11,7 @@ export const syncProjectsRuntimeThunk =
   (): AppThunk<Promise<200 | 400 | 500>> =>
   (dispatch, getState) =>
     runExclusive('projects-runtime', async () => {
-      const status = await dispatch(loadProjectsThunk({ live: true, syncTerminals: false }));
+      const status = await dispatch(loadProjectsThunk({ live: true, syncTerminals: false, trigger: 'poll' }));
       if (status !== 200) {
         dispatch(
           TerminalSidebarBuilderActions.setRuntimeLastSyncError(

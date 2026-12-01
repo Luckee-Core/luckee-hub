@@ -1,5 +1,5 @@
-/** Terminal list is considered stale after three missed 5s polls. */
-export const TERMINAL_SYNC_STALE_AFTER_MS = 15_000;
+/** A bit past the 60s terminal poll (start-runtime-sync-scheduler-thunk). */
+export const TERMINAL_SYNC_STALE_AFTER_MS = 90_000;
 
 /** Consecutive failed syncs before the sidebar shows a connection warning. */
 export const TERMINAL_SYNC_FAILURE_WARNING_THRESHOLD = 3;

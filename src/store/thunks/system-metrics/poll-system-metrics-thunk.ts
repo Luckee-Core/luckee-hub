@@ -4,7 +4,7 @@ import { fetchSystemMetricsThunk } from './fetch-system-metrics-thunk';
 let pollIntervalId: ReturnType<typeof setInterval> | null = null;
 let fetchInFlight = false;
 
-const DEFAULT_POLL_MS = 5000;
+const DEFAULT_POLL_MS = 15_000;
 
 const clearPolling = (): void => {
   if (pollIntervalId != null) {
@@ -15,7 +15,7 @@ const clearPolling = (): void => {
 };
 
 /**
- * Start polling system metrics at a fixed interval (default 5s).
+ * Start polling system metrics at a fixed interval (default 15s); skipped while the tab is hidden.
  */
 export const startSystemMetricsPollingThunk =
   (options?: { intervalMs?: number }): AppThunk =>
@@ -27,7 +27,7 @@ export const startSystemMetricsPollingThunk =
     void dispatch(fetchSystemMetricsThunk());
 
     pollIntervalId = setInterval(() => {
-      if (fetchInFlight) {
+      if (fetchInFlight || document.hidden) {
         return;
       }
       fetchInFlight = true;

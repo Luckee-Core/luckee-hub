@@ -1,11 +1,12 @@
 'use client';
 
-import { ChevronDown, Globe, SquareTerminal } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, Globe, Loader2, SquareTerminal } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { detailPageStyles } from '@/components/detail-page-styles';
-import { useAppDispatch, useAppSelector } from '@/store';
-import { openProjectChromeThunk, openProjectCursorThunk } from '@/store/thunks/projects';
+import { useAppSelector } from '@/store';
+import { useOpenChrome } from '@/packages/projects/actions/open-chrome';
+import { useOpenCursor } from '@/packages/projects/actions/open-cursor';
 import { projectHasWebRepo } from '@/utils/projects';
 
 type OpenMenuProps = {
@@ -16,11 +17,15 @@ type OpenMenuProps = {
  * "Open" dropdown — open the project in Cursor or the web app in Chrome.
  */
 export const OpenMenu = ({ disabled }: OpenMenuProps) => {
-  const dispatch = useAppDispatch();
   const { id } = useAppSelector((s) => s.currentProject);
   const projectRepos = useAppSelector((s) => s.projectRepos);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const cursor = useOpenCursor(id);
+  const chrome = useOpenChrome(id);
+  // Show feedback for whichever action is active (most recent wins when both are).
+  const active = chrome.state !== 'idle' ? chrome : cursor;
+  const feedbackState = active.state === 'created' ? 'opened' : active.state;
 
   const hasWeb = useMemo(() => projectHasWebRepo(projectRepos, id), [projectRepos, id]);
 
@@ -44,9 +49,22 @@ export const OpenMenu = ({ disabled }: OpenMenuProps) => {
         className={detailPageStyles.secondaryButton}
         disabled={disabled}
         aria-expanded={menuOpen}
+        aria-busy={feedbackState === 'opening'}
+        title={active.message || undefined}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        Open
+        {feedbackState === 'opening' ? (
+          <Loader2 className={`${styles.icon} animate-spin text-blue-600`} aria-hidden />
+        ) : null}
+        {feedbackState === 'opened' ? (
+          <Check className={`${styles.icon} text-green-600`} aria-hidden />
+        ) : null}
+        {feedbackState === 'error' ? (
+          <AlertCircle className={`${styles.icon} text-red-600`} aria-hidden />
+        ) : null}
+        <span className={styles.feedback[feedbackState]}>
+          {feedbackState === 'idle' ? 'Open' : active.message}
+        </span>
         <ChevronDown className={styles.icon} aria-hidden />
       </button>
       {menuOpen ? (
@@ -55,9 +73,10 @@ export const OpenMenu = ({ disabled }: OpenMenuProps) => {
             type="button"
             role="menuitem"
             className={styles.menuItem}
+            disabled={cursor.state === 'opening'}
             onClick={() => {
               setMenuOpen(false);
-              void dispatch(openProjectCursorThunk(id));
+              void cursor.open();
             }}
           >
             <SquareTerminal className={styles.icon} aria-hidden />
@@ -67,10 +86,10 @@ export const OpenMenu = ({ disabled }: OpenMenuProps) => {
             type="button"
             role="menuitem"
             className={styles.menuItem}
-            disabled={!hasWeb}
+            disabled={!hasWeb || chrome.state === 'opening'}
             onClick={() => {
               setMenuOpen(false);
-              void dispatch(openProjectChromeThunk(id));
+              void chrome.open();
             }}
           >
             <Globe className={styles.icon} aria-hidden />
@@ -85,6 +104,12 @@ export const OpenMenu = ({ disabled }: OpenMenuProps) => {
 const styles = {
   wrap: `relative inline-flex`,
   icon: `h-3.5 w-3.5`,
+  feedback: {
+    idle: ``,
+    opening: `text-blue-600`,
+    opened: `text-green-600 max-w-[16rem] truncate`,
+    error: `text-red-600 max-w-[16rem] truncate`,
+  },
   menu: `
     absolute right-0 top-full z-50 mt-1 min-w-[11rem] rounded border border-gray-200
     bg-white py-1 shadow-lg

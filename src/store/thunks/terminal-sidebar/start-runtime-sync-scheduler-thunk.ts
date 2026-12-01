@@ -4,13 +4,15 @@ import { syncProjectsRuntimeThunk } from './sync-projects-runtime-thunk';
 import { syncTerminalSessionsThunk } from './sync-terminal-sessions-thunk';
 import { toggleTerminalSidebarThunk } from './toggle-terminal-sidebar-thunk';
 
-export const TERMINAL_SYNC_INTERVAL_MS = 5000;
-export const RUNTIME_SYNC_INTERVAL_MS = 30_000;
+/** Terminal sessions only change through hub actions, which refresh right away; this catches the rest. */
+export const TERMINAL_SYNC_INTERVAL_MS = 60_000;
+/** Catches servers that started or died outside the hub; Refresh and hub actions update immediately. */
+export const RUNTIME_SYNC_INTERVAL_MS = 3 * 60_000;
 
 /**
- * App-wide syncing (ADR 025 G4/G5): list terminals every 5s, probe project ports every 30s, both paused
- * while the page is hidden. Full terminal sync + port probe on visible/focus/online. ⌘J / Ctrl+J toggles
- * the terminal sidebar.
+ * App-wide syncing (ADR 025 G4/G5, ADR 026): list terminals every 60s and probe project ports every
+ * 3 min, both skipped while the page is hidden. No full sync on focus / visibility / online: a full
+ * terminal sync runs on page load and the Refresh button only. ⌘J / Ctrl+J toggles the terminal sidebar.
  */
 export const startRuntimeSyncSchedulerThunk =
   (): AppThunk<Promise<200 | 400 | 500>> =>
@@ -19,14 +21,9 @@ export const startRuntimeSyncSchedulerThunk =
       return 200;
     }
 
-    const syncAll = (): void => {
-      void dispatch(syncTerminalSessionsThunk({ mode: 'sync' }));
-      void dispatch(syncProjectsRuntimeThunk());
-    };
-
     const terminalTimer = window.setInterval(() => {
       if (!document.hidden) {
-        void dispatch(syncTerminalSessionsThunk());
+        void dispatch(syncTerminalSessionsThunk({ trigger: 'poll' }));
       }
     }, TERMINAL_SYNC_INTERVAL_MS);
 
@@ -36,11 +33,6 @@ export const startRuntimeSyncSchedulerThunk =
       }
     }, RUNTIME_SYNC_INTERVAL_MS);
 
-    const onVisibilityChange = (): void => {
-      if (!document.hidden) {
-        syncAll();
-      }
-    };
     const onKeyDown = (event: KeyboardEvent): void => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'j') {
         event.preventDefault();
@@ -48,17 +40,11 @@ export const startRuntimeSyncSchedulerThunk =
       }
     };
 
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    window.addEventListener('focus', syncAll);
-    window.addEventListener('online', syncAll);
     window.addEventListener('keydown', onKeyDown);
 
     runtimeSyncSchedulerHandle.stop = () => {
       window.clearInterval(terminalTimer);
       window.clearInterval(runtimeTimer);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.removeEventListener('focus', syncAll);
-      window.removeEventListener('online', syncAll);
       window.removeEventListener('keydown', onKeyDown);
       runtimeSyncSchedulerHandle.stop = null;
     };

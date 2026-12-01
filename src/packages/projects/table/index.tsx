@@ -1,5 +1,6 @@
 'use client';
 
+import { Loader2 } from 'lucide-react';
 import { useMemo } from 'react';
 import { useAppSelector } from '@/store';
 import { listTableStyles } from '@/components/list-table-styles';
@@ -11,7 +12,8 @@ export const ProjectsTable = () => {
   const projectsBuilder = useAppSelector((s) => s.projectsBuilder);
 
   const projectsList = useMemo(() => Object.values(projects), [projects]);
-  const { listLoadStatus, listError } = projectsBuilder;
+  const { listLoadStatus, listError, runtimeProbePendingIds, runtimeProbeTotal } = projectsBuilder;
+  const probedCount = runtimeProbeTotal - runtimeProbePendingIds.length;
 
   if ((listLoadStatus === 'idle' || listLoadStatus === 'loading') && projectsList.length === 0) {
     return <ProjectsTableLoadingState />;
@@ -42,6 +44,12 @@ export const ProjectsTable = () => {
           {listError}
         </p>
       ) : null}
+      {runtimeProbePendingIds.length > 0 ? (
+        <p className={styles.probeStatus} role="status" aria-live="polite">
+          <Loader2 className={styles.probeSpinner} aria-hidden />
+          Checking running servers… {probedCount} of {runtimeProbeTotal}
+        </p>
+      ) : null}
       <ProjectsTableView projects={projectsList} />
     </div>
   );
@@ -53,5 +61,11 @@ const styles = {
   `,
   error: `
     text-sm text-red-700
+  `,
+  probeStatus: `
+    flex items-center gap-1.5 text-xs text-gray-500
+  `,
+  probeSpinner: `
+    h-3.5 w-3.5 animate-spin text-blue-600
   `,
 };
