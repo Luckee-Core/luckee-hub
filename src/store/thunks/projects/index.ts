@@ -26,5 +26,6 @@ export {
   selectEnvSectionThunk,
 } from './project-env-thunk';
 export { openRepoFolderThunk } from './open-repo-folder-thunk';
+export { runRepoDevServerThunk, closeRepoDevServerThunk } from './repo-dev-server-thunk';
 export { loadProjectOverviewThunk } from './project-overview-thunk';
 export { probeDataPlaneThunk, setDataPlaneThunk } from './data-plane-thunk';

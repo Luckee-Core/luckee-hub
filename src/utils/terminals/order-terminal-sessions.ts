@@ -5,10 +5,11 @@ const ROLE_ORDER: Record<TerminalSession['role'], number> = {
   web: 1,
   'storage-express': 2,
   'scheduler-worker': 3,
+  repo: 4,
 };
 
 /**
- * Tab order for live terminals: by project name, then express → web → storage → scheduler worker.
+ * Tab order for live terminals: by project name, then express → web → storage → scheduler worker → other repos.
  */
 export const orderTerminalSessions = (
   terminalSessions: Record<string, TerminalSession>,

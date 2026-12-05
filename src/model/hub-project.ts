@@ -39,8 +39,10 @@ export type CloseProjectResponse = {
 export type TerminalSession = {
   sessionId: string;
   projectId: string;
-  role: 'express' | 'web' | 'storage-express' | 'scheduler-worker';
+  /** `repo`: a console, dispatcher, dispatcher-web or mobile repo started on its own (see `repoName`). */
+  role: 'express' | 'web' | 'storage-express' | 'scheduler-worker' | 'repo';
   label: string;
+  repoName?: string;
 };
 
 export type ProjectRunTarget = 'storage' | 'express' | 'web';

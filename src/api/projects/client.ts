@@ -103,6 +103,24 @@ export const closeStorageExpressApi = (projectId: string) =>
   );
 
 /**
+ * Start a console, dispatcher, dispatcher-web or mobile repo in a hub terminal.
+ */
+export const runRepoDevServerApi = (projectId: string, repoName: string) =>
+  requestApi<RunProjectResponse>(
+    `${projectsApiBase}/api/launcher/projects/${projectId}/repos/${encodeURIComponent(repoName)}/run`,
+    { method: 'POST' },
+  );
+
+/**
+ * Stop a console, dispatcher, dispatcher-web or mobile repo's dev server.
+ */
+export const closeRepoDevServerApi = (projectId: string, repoName: string) =>
+  requestApi<{ message: string }>(
+    `${projectsApiBase}/api/launcher/projects/${projectId}/repos/${encodeURIComponent(repoName)}/close`,
+    { method: 'POST' },
+  );
+
+/**
  * Open Cursor workspace for a project.
  */
 export type OpenCursorResponse = { workspaceFile: string; createdWorkspace: boolean };
