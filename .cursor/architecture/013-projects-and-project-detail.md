@@ -47,9 +47,9 @@ Detail packages read **`currentProject`** (whole slice per ADR 001). Lead Studio
 - Thunks: `src/store/thunks/projects/` — `setCurrentProjectThunk` hydrates `currentProject` from dump before navigation
 - API: `src/api/projects/`
 
-### Add from Code Control
+### Catalog
 
-Header button **Add from Code Control** → `openCodeControlImportModalThunk` → `CodeControlImportModal` (`src/packages/projects/code-control-import-modal/`). Dump `codeControlSystems` (`Record<softwareSystemId, CodeControlCatalogItem>`), builder `codeControlImportBuilder` (modal, load status, importing id, message). `importCodeControlSystemThunk(id, { setupAfter })` imports, reloads projects and the list, and with `setupAfter` closes the modal and runs `setupProjectThunk`. API: `src/api/code-control/`. Server side: hub Express ADR 036.
+The projects list loads **`GET /api/projects`** from hub Express (`loadProjectsThunk`). The catalog is built live from Code Control when the studio gateway is up; when it is down, the server falls back to cache / `hub.local.json` and shows an amber **`catalogWarning`** so you can still **Play** the main gateway. Builder: `catalogWarning`. Server: hub Express ADR 038.
 
 ### Navigation
 

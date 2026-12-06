@@ -12,7 +12,8 @@ export const ProjectsTable = () => {
   const projectsBuilder = useAppSelector((s) => s.projectsBuilder);
 
   const projectsList = useMemo(() => Object.values(projects), [projects]);
-  const { listLoadStatus, listError, runtimeProbePendingIds, runtimeProbeTotal } = projectsBuilder;
+  const { listLoadStatus, listError, catalogWarning, runtimeProbePendingIds, runtimeProbeTotal } =
+    projectsBuilder;
   const probedCount = runtimeProbeTotal - runtimeProbePendingIds.length;
 
   if ((listLoadStatus === 'idle' || listLoadStatus === 'loading') && projectsList.length === 0) {
@@ -39,6 +40,11 @@ export const ProjectsTable = () => {
 
   return (
     <div className={styles.root}>
+      {catalogWarning ? (
+        <p className={styles.catalogWarning} role="status">
+          {catalogWarning}
+        </p>
+      ) : null}
       {listError ? (
         <p className={styles.error} role="alert">
           {listError}
@@ -61,6 +67,9 @@ const styles = {
   `,
   error: `
     text-sm text-red-700
+  `,
+  catalogWarning: `
+    text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2
   `,
   probeStatus: `
     flex items-center gap-1.5 text-xs text-gray-500

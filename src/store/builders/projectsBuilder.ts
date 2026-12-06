@@ -14,6 +14,8 @@ type LocalDatabaseOperation = 'probe' | 'setup' | 'step';
 type ProjectsBuilderState = {
   listLoadStatus: LoadStatus;
   listError: string | null;
+  /** Non-fatal banner when the list loaded from cache / hub.local.json (gateway down). */
+  catalogWarning: string | null;
   localDatabaseLoadStatus: LoadStatus;
   localDatabaseOperation: LocalDatabaseOperation | null;
   activeLocalDatabaseStepId: string | null;
@@ -53,6 +55,7 @@ type ProjectsBuilderState = {
 const initialState: ProjectsBuilderState = {
   listLoadStatus: 'idle',
   listError: null,
+  catalogWarning: null,
   localDatabaseLoadStatus: 'idle',
   localDatabaseOperation: null,
   activeLocalDatabaseStepId: null,
@@ -96,6 +99,9 @@ export const projectsBuilderSlice = createSlice({
     },
     setListError: (state, action: PayloadAction<string | null>) => {
       state.listError = action.payload;
+    },
+    setCatalogWarning: (state, action: PayloadAction<string | null>) => {
+      state.catalogWarning = action.payload;
     },
     startRuntimeProbe: (state, action: PayloadAction<string[]>) => {
       state.runtimeProbePendingIds = action.payload;

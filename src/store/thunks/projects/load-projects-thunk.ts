@@ -38,6 +38,7 @@ export const loadProjectsThunk =
     if (!hasProjects) {
       dispatch(ProjectsBuilderActions.setListLoadStatus('loading'));
       dispatch(ProjectsBuilderActions.setListError(null));
+      dispatch(ProjectsBuilderActions.setCatalogWarning(null));
     }
 
     const [result] = await Promise.all([
@@ -58,6 +59,10 @@ export const loadProjectsThunk =
     dispatch(ProjectsActions.setProjects(result.data.projects));
     dispatch(ProjectReposActions.setProjectRepos(result.data.repos));
     dispatch(ProjectsBuilderActions.setListLoadStatus('loaded'));
+    dispatch(ProjectsBuilderActions.setListError(null));
+    dispatch(
+      ProjectsBuilderActions.setCatalogWarning(result.data.catalogWarning ?? null),
+    );
 
     dispatch(syncCurrentProjectFromCatalogThunk());
 

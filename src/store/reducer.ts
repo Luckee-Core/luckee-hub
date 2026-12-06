@@ -9,8 +9,6 @@ import { envProbesReducer } from './dumps/envProbes';
 import { dataPlaneProbesReducer } from './dumps/dataPlaneProbes';
 import { projectOverviewsReducer } from './dumps/projectOverviews';
 import { runningJobsReducer } from './dumps/runningJobs';
-import { codeControlSystemsReducer } from './dumps/codeControlSystems';
-import { codeControlImportBuilderReducer } from './builders/codeControlImportBuilder';
 import { breadcrumbBuilderReducer } from './builders/breadcrumbBuilder';
 import { projectsBuilderReducer } from './builders/projectsBuilder';
 import { terminalSidebarBuilderReducer } from './builders/terminalSidebarBuilder';
@@ -34,8 +32,6 @@ export const rootReducer = combineReducers({
   dataPlaneProbes: dataPlaneProbesReducer,
   projectOverviews: projectOverviewsReducer,
   runningJobs: runningJobsReducer,
-  codeControlSystems: codeControlSystemsReducer,
-  codeControlImportBuilder: codeControlImportBuilderReducer,
   projectsBuilder: projectsBuilderReducer,
   terminalSidebarBuilder: terminalSidebarBuilderReducer,
   projectDetailBuilder: projectDetailBuilderReducer,

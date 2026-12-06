@@ -4,6 +4,7 @@ import type { HubProject, HubProjectRepo } from '@/model';
 export type ListProjectsResponse = {
   projects: HubProject[];
   repos: HubProjectRepo[];
+  catalogWarning?: string;
 };
 
 export type { HubConfigData, SetupProjectResponse } from './hub-config-types';
