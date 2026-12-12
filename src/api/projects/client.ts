@@ -79,7 +79,7 @@ export const closeProjectApi = (projectId: string) =>
  * Start Storage Express dev server (detail action).
  */
 export const runStorageExpressApi = (projectId: string) =>
-  requestApi<RunProjectResponse>(
+  requestApi<RunProjectResponse & { alreadyRunning?: boolean; stillStarting?: boolean }>(
     `${projectsApiBase}/api/launcher/projects/${projectId}/run-storage-express`,
     { method: 'POST' },
   );

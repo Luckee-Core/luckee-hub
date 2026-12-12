@@ -31,17 +31,18 @@ export const runStorageExpressThunk =
           return result.httpStatus === 400 ? 400 : 500;
         }
 
-        const { sessions = [] } = result.data;
+        const { sessions = [], alreadyRunning = false, stillStarting = false } = result.data;
         await dispatch(syncTerminalSessionsThunk({ mode: 'sync' }));
         const focused = await dispatch(focusProjectTerminalThunk(projectId, 'storage-express'));
 
         dispatch(
           ProjectsBuilderActions.setStorageExpressMessage({
             projectId,
-            message:
-              sessions.length > 0
-                ? 'Storage terminal opened in the terminal sidebar.'
-                : focused === 200
+            message: stillStarting
+              ? 'Storage is still starting — watch its terminal in the sidebar.'
+              : sessions.length > 0
+                ? 'Storage started.'
+                : alreadyRunning && focused === 200
                   ? 'Storage was already running — its terminal is focused in the sidebar.'
                   : 'Storage was already running.',
           }),

@@ -17,9 +17,14 @@ type StorageControlsProps = {
 export const StorageControls = ({ cloned }: StorageControlsProps) => {
   const dispatch = useAppDispatch();
   const { id, storageRunning, storagePort } = useAppSelector((s) => s.currentProject);
-  const { storageExpressInFlight, storageExpressFeedbackProjectId, storageExpressError } =
-    useAppSelector((s) => s.projectsBuilder);
+  const {
+    storageExpressInFlight,
+    storageExpressFeedbackProjectId,
+    storageExpressError,
+    storageExpressMessage,
+  } = useAppSelector((s) => s.projectsBuilder);
   const error = storageExpressFeedbackProjectId === id ? storageExpressError : null;
+  const message = storageExpressFeedbackProjectId === id ? storageExpressMessage : null;
 
   const isBusy = storageExpressInFlight?.projectId === id;
   const isStarting = isBusy && storageExpressInFlight?.action === 'start';
@@ -64,8 +69,13 @@ export const StorageControls = ({ cloned }: StorageControlsProps) => {
         </button>
       )}
       {error && !isBusy ? (
-        <span className={styles.error} role="alert">
+        <span className={styles.error} role="alert" title={error}>
           {error}
+        </span>
+      ) : null}
+      {message && !error && !isBusy ? (
+        <span className={styles.message} role="status">
+          {message}
         </span>
       ) : null}
     </div>
@@ -82,7 +92,8 @@ const styles = {
     inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium font-mono
     bg-gray-50 text-gray-600 border border-gray-200
   `,
-  error: `text-xs text-red-600`,
+  error: `max-w-md whitespace-pre-line text-xs text-red-600`,
+  message: `text-xs text-gray-600`,
   dotUp: `h-1.5 w-1.5 rounded-full bg-green-500`,
   dotDown: `h-1.5 w-1.5 rounded-full bg-gray-300`,
   button: `
