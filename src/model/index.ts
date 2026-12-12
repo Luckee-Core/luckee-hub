@@ -32,6 +32,7 @@ export type {
   SystemMetricsTopProcess,
 } from './system-metrics';
 export type { ProjectOverview } from './project-overview';
+export type { CodeControlCatalogItem, AddCodeControlSystemResult } from './code-control-catalog-item';
 export type {
   ActivityFreeze,
   ActivityKind,

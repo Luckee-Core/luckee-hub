@@ -51,6 +51,8 @@ Detail packages read **`currentProject`** (whole slice per ADR 001). Lead Studio
 
 The projects list loads **`GET /api/projects`** from hub Express (`loadProjectsThunk`). The catalog is built live from Code Control when the studio gateway is up; when it is down, the server falls back to cache / `hub.local.json` and shows an amber **`catalogWarning`** so you can still **Play** the main gateway. Builder: `catalogWarning`. Server: hub Express ADR 038.
 
+**Add from Code Control** (projects header) opens a modal of active Code Control systems not yet in the hub. **Add** calls `POST /api/code-control/software-systems/:id/add` (appends to hub Express `data/hub-catalog-ids.json`) and reloads projects; **Add & set up** then runs Setup. State: `codeControlSystems` dump, `codeControlImportBuilder`, `store/thunks/code-control-import/`.
+
 ### Navigation
 
 - Row click → `setCurrentProjectThunk` → await `200` → `/project-detail-page` (ADR 008)
