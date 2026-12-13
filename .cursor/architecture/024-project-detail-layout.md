@@ -24,7 +24,8 @@ Step list and statuses come from `useRepoSetupSteps(repo)` so the header and car
 src/packages/project-detail-page/
   index.tsx
   summary/
-  tabs/                  # Overview | Repos (hidden while a repo is selected)
+  setup/                 # Setup tab: stage cards, run all, laptop handoff (ADR 027)
+  tabs/                  # Overview | Setup | Repos (hidden while a repo is selected)
   overview/              # project guide (about, capabilities, common tasks, how it fits, troubleshooting, reference)
   repos/                 # repo cards → workstation
   repo-workstation/
@@ -48,6 +49,10 @@ Finder: `POST /api/launcher/projects/:id/open-folder` with `{ role, repoName }` 
 - Thunks: `probeRepoEnvThunk`, `saveActiveEnvSectionThunk`, `selectEnvSectionThunk`, `openRepoFolderThunk`, `probeDataPlaneThunk`, `setDataPlaneThunk`
 
 Hub Express: `GET/POST /api/projects/:id/env`, `GET/POST /api/projects/:id/data-plane`. Registry repos have `role`; multi-mode projects use `dataPlane` instead of `expressEnv.groups`.
+
+## Update (ADR 027)
+
+A **Setup** tab now sits between Overview and Repos. It shows hub setup stages and the laptop handoff; see [027 – Setup stages tab](./027-setup-stages-tab.md).
 
 ## Related
 

@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store';
 import { ProjectDetailBuilderActions, type ProjectDetailTabId } from '@/store/builders';
 import { StatusDot, type DetailStatus } from '../status';
 import { getRepoCardStatus } from '../status/get-repo-card-status';
+import { getSetupStatus } from '../status/get-setup-status';
 
 type DetailTab = {
   id: ProjectDetailTabId;
@@ -30,15 +31,17 @@ export const ProjectDetailTabs = () => {
   const projectRepos = useAppSelector((s) => s.projectRepos);
   const envProbes = useAppSelector((s) => s.envProbes);
   const { activeTab } = useAppSelector((s) => s.projectDetailBuilder);
+  const setupProbes = useAppSelector((s) => s.setupStageProbes);
 
   const tabs = useMemo((): DetailTab[] => {
     const repos = projectRepos.filter((repo) => repo.projectId === currentProject.id);
     const repoStatuses = repos.map((repo) => getRepoCardStatus(repo, envProbes));
     return [
       { id: 'overview', label: 'Overview' },
+      { id: 'setup', label: 'Setup', status: getSetupStatus(setupProbes[currentProject.id]) },
       { id: 'repos', label: 'Repos', status: repoStatuses.length ? worstStatus(repoStatuses) : 'ready' },
     ];
-  }, [currentProject, projectRepos, envProbes]);
+  }, [currentProject, projectRepos, envProbes, setupProbes]);
 
   const activeId = tabs.some((tab) => tab.id === activeTab) ? activeTab : 'overview';
 

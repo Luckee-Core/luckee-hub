@@ -7,3 +7,5 @@ export * from './envProbes';
 export * from './dataPlaneProbes';
 export * from './runningJobs';
 export * from './projectOverviews';
+export * from './setupStageProbes';
+export * from './setupHandoffs';

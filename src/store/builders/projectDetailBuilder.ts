@@ -4,7 +4,7 @@ import type { HubProjectRepoRole } from '@/model';
 
 type LoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
 
-export type ProjectDetailTabId = 'overview' | 'repos';
+export type ProjectDetailTabId = 'overview' | 'setup' | 'repos';
 
 export type ActiveRepoRef = {
   role: HubProjectRepoRole;

@@ -47,3 +47,12 @@ export type {
   ListActivityData,
   UserActionRecord,
 } from './activity';
+export type {
+  SetupHandoff,
+  SetupHandoffTryResult,
+  SetupStageCheck,
+  SetupStageCheckStatus,
+  SetupStageId,
+  SetupStageProbe,
+  SetupStageStatus,
+} from './setup-stage';

@@ -37,6 +37,10 @@ The UI always sends the dispatcher keys above. Make It Sound Like Me's registry 
 
 Hub Express rejects keys not in the registry group, so **saving this tab for Make It Sound Like Me fails** with "Key not allowed". Fix: drive the fields from the registry like the Storage tab does.
 
+## Setup registers projects
+
+The Setup tab's **Main gateway** stage (hub-express ADR 040) registers Code Control dispatcher projects on the studio main gateway through its admin API. To allow it, put the gateway's `DISPATCHER_INFRA_ADMIN_SECRET` in `luckee-hub-express-server/.env` as `MAIN_GATEWAY_ADMIN_SECRET`.
+
 ## Code
 
 - UI: `src/packages/project-detail-page/overview/tabs/gateway/` (saves via `saveExpressEnvGroupApi` directly, no thunk)
