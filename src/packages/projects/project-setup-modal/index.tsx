@@ -29,6 +29,15 @@ const StepIcon = ({ status }: { status: SetupJobStepStatus }) => {
   return <Circle className={`${styles.stepIcon} text-gray-300`} aria-hidden />;
 };
 
+/** Setup stage headings (hub-express ADR 040). */
+const STAGE_LABELS: Record<string, string> = {
+  repos: 'Repos',
+  database: 'Database',
+  env: 'Environment',
+  gateway: 'Main gateway',
+  verify: 'Verify',
+};
+
 export const ProjectSetupModal = () => {
   const dispatch = useAppDispatch();
   const projects = useAppSelector((s) => s.projects);
@@ -133,8 +142,12 @@ export const ProjectSetupModal = () => {
 
         {setupModalSteps.length > 0 ? (
           <ul className={styles.stepList}>
-            {setupModalSteps.map((step: SetupJobStep) => (
-              <li key={step.id} className={styles.stepItem}>
+            {setupModalSteps.map((step: SetupJobStep, index: number) => (
+              <li key={step.id} className={styles.stepGroup}>
+                {step.stageId && step.stageId !== setupModalSteps[index - 1]?.stageId ? (
+                  <p className={styles.stageTitle}>{STAGE_LABELS[step.stageId] ?? step.stageId}</p>
+                ) : null}
+                <div className={styles.stepItem}>
                 <StepIcon status={step.status} />
                 <div className={styles.stepBody}>
                   <span className={styles.stepLabel}>{step.label}</span>
@@ -143,6 +156,7 @@ export const ProjectSetupModal = () => {
                 {step.status === 'skipped' ? (
                   <MinusCircle className={`${styles.stepIcon} text-gray-400`} aria-hidden />
                 ) : null}
+                </div>
               </li>
             ))}
           </ul>
@@ -155,7 +169,7 @@ export const ProjectSetupModal = () => {
         {isRunning ? (
           <p className={styles.note}>
             First-time <code className={styles.code}>npm install</code> usually finishes within a
-            few minutes. Steps update as each repo is cloned and installed.
+            few minutes. Steps update as each stage runs: repos, database, environment, main gateway, verify.
           </p>
         ) : null}
         </div>
@@ -200,6 +214,8 @@ const styles = {
   statusText: `text-sm font-medium text-gray-900`,
   elapsed: `ml-auto text-xs font-mono text-gray-500`,
   stepList: `space-y-2`,
+  stepGroup: `flex flex-col gap-1`,
+  stageTitle: `pt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500`,
   stepItem: `flex items-start gap-2 rounded border border-gray-200 bg-gray-50 px-3 py-2`,
   stepBody: `flex-1 min-w-0`,
   stepLabel: `block text-sm font-medium text-gray-900`,

@@ -11,6 +11,7 @@ import { LuckeeParentRequiredModal } from '@/packages/projects/luckee-parent-mod
 import { ProjectSetupModal } from '@/packages/projects/project-setup-modal';
 import { ProjectDetailOverview } from './overview';
 import { ProjectDetailRepos } from './repos';
+import { ProjectDetailSetup } from './setup';
 import { RepoWorkstation } from './repo-workstation';
 import { ProjectDetailSummary } from './summary';
 import { ProjectDetailTabs } from './tabs';
@@ -60,7 +61,13 @@ export const ProjectDetailPage = () => {
           <div className={styles.tabs}>
             <ProjectDetailTabs />
             <div role="tabpanel" className={styles.tabPanel}>
-              {activeTab === 'repos' ? <ProjectDetailRepos /> : <ProjectDetailOverview />}
+              {activeTab === 'repos' ? (
+                <ProjectDetailRepos />
+              ) : activeTab === 'setup' ? (
+                <ProjectDetailSetup />
+              ) : (
+                <ProjectDetailOverview />
+              )}
             </div>
           </div>
         )}

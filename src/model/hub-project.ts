@@ -59,6 +59,8 @@ export type SetupJobStep = {
   label: string;
   status: SetupJobStepStatus;
   message?: string;
+  /** Setup stage the step belongs to (hub-express ADR 040). */
+  stageId?: string;
 };
 
 export type LauncherJob = {
