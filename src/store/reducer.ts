@@ -24,6 +24,9 @@ import { projectFavoritesReducer } from './config/projectFavorites';
 import { projectSectionOverridesReducer } from './config/projectSectionOverrides';
 import { serverActivityReducer } from './dumps/serverActivity';
 import { activityBuilderReducer } from './builders/activityBuilder';
+import { systemMapLayoutReducer } from './config/systemMapLayout';
+import { systemMapReducer } from './dumps/systemMap';
+import { systemMapBuilderReducer } from './builders/systemMapBuilder';
 
 export const rootReducer = combineReducers({
   app: appReducer,
@@ -51,4 +54,7 @@ export const rootReducer = combineReducers({
   projectSectionOverrides: projectSectionOverridesReducer,
   serverActivity: serverActivityReducer,
   activityBuilder: activityBuilderReducer,
+  systemMap: systemMapReducer,
+  systemMapBuilder: systemMapBuilderReducer,
+  systemMapLayout: systemMapLayoutReducer,
 });

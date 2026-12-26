@@ -39,6 +39,7 @@ ADRs keep implementation consistent by documenting:
 25. [025 – Terminal sidebar and app init](./025-terminal-sidebar.md) — right sidebar, Running list with Start / Stop all, app-wide sync scheduler.
 26. [026 – Activity page](./026-activity-page.md) — Sidebar Activity monitor (browser + hub layers) and slower background polling with no focus-triggered sync.
 27. [027 – Setup stages tab](./027-setup-stages-tab.md) — Overview | Setup | Repos: stage cards with Run / Run all, and the "call from your laptop" handoff with an opt-in Try form.
+28. [028 – System map page](./028-system-map-page.md) — `/system-map`: fixed-lane SVG of every moving part, saved as PDF by printing.
 
 
 ## How to use

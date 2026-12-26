@@ -50,7 +50,7 @@ export const TerminalSidebar = () => {
 const styles = {
   panel: `
     relative flex h-screen w-[var(--terminal-sidebar-width,480px)] shrink-0 flex-col
-    border-l border-gray-800 bg-gray-950 text-gray-100
+    border-l border-gray-800 bg-gray-950 text-gray-100 print:hidden
     max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-30 max-lg:shadow-2xl
   `,
   panelHidden: `

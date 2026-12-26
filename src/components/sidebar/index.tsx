@@ -68,7 +68,7 @@ export const Sidebar = () => {
 const styles = {
   sidebar: `
     relative flex h-screen w-[15.5rem] shrink-0 flex-col
-    border-r border-gray-300 bg-white overflow-y-auto
+    border-r border-gray-300 bg-white overflow-y-auto print:hidden
   `,
   inner: `
     flex h-full flex-1 flex-col gap-4 p-3

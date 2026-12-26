@@ -48,6 +48,24 @@ export type {
   UserActionRecord,
 } from './activity';
 export type {
+  SystemMapArrangement,
+  SystemMapData,
+  SystemMapGroup,
+  SystemMapLabel,
+  SystemMapLayout,
+  SystemMapPlannedLink,
+  SystemMapPosition,
+  SystemMapEndpoint,
+  SystemMapEndpointList,
+  SystemMapEndpointSource,
+  SystemMapGateway,
+  SystemMapLink,
+  SystemMapProject,
+  SystemMapRepo,
+  SystemMapService,
+  SystemMapStructure,
+} from './system-map';
+export type {
   SetupHandoff,
   SetupHandoffTryResult,
   SetupStageCheck,

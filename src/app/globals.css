@@ -1,4 +1,7 @@
+/* React Flow styles sit below utilities, so Tailwind classes win on the system map (ADR 028). */
+@layer theme, base, xyflow, components, utilities;
 @import "tailwindcss";
+@import "@xyflow/react/style.css";
 
 :root {
   --background: #ffffff;
@@ -16,4 +19,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* System map PDF (ADR 028): only this page prints landscape. */
+@page system-map {
+  size: letter landscape;
+  margin: 0.4in;
+}
+
+@utility print-page-system-map {
+  page: system-map;
 }

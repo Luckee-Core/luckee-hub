@@ -50,6 +50,7 @@ const styles = {
   header: `
     flex items-center gap-3 shrink-0
     border-b border-gray-300 bg-white px-4 py-2.5
+    print:hidden
   `,
   sidebarToggle: `
     flex h-8 w-8 shrink-0 items-center justify-center rounded-md

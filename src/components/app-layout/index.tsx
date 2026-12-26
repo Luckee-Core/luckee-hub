@@ -107,12 +107,15 @@ export const AppLayout = ({ children, headerEndContent }: AppLayoutProps) => {
 const styles = {
   appShell: `
     flex h-screen overflow-hidden bg-gray-50
+    print:block print:h-auto print:overflow-visible print:bg-white
   `,
   mainColumn: `
     flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden
+    print:block print:overflow-visible
   `,
   content: `
     flex flex-1 min-h-0 min-w-0 overflow-y-auto p-3
+    print:block print:overflow-visible print:p-0
   `,
   inner: `
     w-full
